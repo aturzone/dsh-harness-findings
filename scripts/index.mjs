@@ -28,8 +28,11 @@ const STATUSES = ['open', 'investigating', 'fix-ready', 'fixed', 'reported', 'wo
 /** Severity values allowed by the severity rubric. */
 const SEVERITIES = ['P0', 'P1', 'P2', 'P3']
 
-/** Required frontmatter fields. */
+/** Required scalar frontmatter fields. */
 const REQUIRED_FIELDS = ['id', 'date', 'status', 'severity', 'component', 'fingerprint']
+
+/** Required block frontmatter fields; their contents are not rendered. */
+const REQUIRED_BLOCKS = ['links', 'history']
 
 /** A finding filename: `YYYY-MM-DD-<slug>.md`. */
 const FINDING_FILE = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/
@@ -102,6 +105,10 @@ export async function buildIndex({ root = REPO_ROOT } = {}) {
     }
     const text = await readFile(join(findingsDir, file), 'utf8')
     const entry = parseFinding(text, file)
+    const fileDate = file.slice(0, 10)
+    if (fileDate !== entry.date) {
+      throw new Error(`${file}: filename date ${fileDate} does not match frontmatter date ${entry.date}`)
+    }
     if (ids.has(entry.id)) throw new Error(`${file}: duplicate id ${entry.id} (also in ${ids.get(entry.id)})`)
     if (fingerprints.has(entry.fingerprint)) {
       throw new Error(`${file}: duplicate fingerprint ${entry.fingerprint} (also in ${fingerprints.get(entry.fingerprint)})`)
@@ -157,10 +164,11 @@ export async function writeIndex({ root = REPO_ROOT, check = false } = {}) {
 /**
  * Parse one finding's frontmatter.
  *
- * The parser accepts a top-level `key: value` YAML subset; nested `links` and
- * `history` blocks are skipped because the index does not render them. Values
- * may be quoted, but are always single-line. Unknown top-level keys are
- * tolerated so records can grow without breaking the index.
+ * The parser accepts a top-level `key: value` YAML subset; the `links` and
+ * `history` blocks are required by presence but their contents are skipped
+ * because the index does not render them. Values may be quoted, but are always
+ * single-line. Unknown top-level keys are tolerated so records can grow without
+ * breaking the index.
  *
  * @param {string} text - Finding file content.
  * @param {string} file - File name used in error messages.
@@ -174,17 +182,22 @@ export function parseFinding(text, file) {
   if (end === -1) throw new Error(`${file}: unterminated YAML frontmatter`)
 
   const fields = {}
+  const seen = new Set()
   for (let index = 1; index < end; index += 1) {
     const line = lines[index]
     if (line.trim() === '' || /^\s/.test(line) || line.trimStart().startsWith('-')) continue
     const match = /^([A-Za-z][A-Za-z0-9_-]*):(?:\s+(.*))?$/.exec(line)
     if (match === null) throw new Error(`${file}: unsupported frontmatter line ${index + 1}`)
+    seen.add(match[1])
     const value = unquote((match[2] ?? '').trim())
     if (value !== '') fields[match[1]] = value
   }
 
   for (const field of REQUIRED_FIELDS) {
     if (fields[field] === undefined) throw new Error(`${file}: missing frontmatter field ${field}`)
+  }
+  for (const field of REQUIRED_BLOCKS) {
+    if (!seen.has(field)) throw new Error(`${file}: missing frontmatter field ${field}`)
   }
   if (!ID.test(fields.id)) throw new Error(`${file}: invalid id ${fields.id}`)
   if (!isCalendarDay(fields.date)) throw new Error(`${file}: invalid date ${fields.date}`)
@@ -323,7 +336,8 @@ async function main(argv) {
     }
     if (flag === '--root') {
       const value = inline ?? argv[index + 1]
-      if (value === undefined || value === '') return usage('--root requires a value')
+      const optionLike = inline === undefined && value !== undefined && value.startsWith('-')
+      if (value === undefined || value === '' || optionLike) return usage('--root requires a value')
       root = resolve(value)
       if (inline === undefined) index += 1
       continue

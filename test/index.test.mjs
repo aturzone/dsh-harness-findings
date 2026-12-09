@@ -139,6 +139,9 @@ test('requires every documented frontmatter field', async t => {
     'invalid date': finding({ id: '2026-12-09-alpha', date: '2026-02-31' }),
     'invalid fingerprint': finding({ id: '2026-12-09-alpha', date: '2026-12-09', fingerprint: 'not-a-fingerprint' }),
     'invalid filename': finding({ id: '2026-12-09-alpha', date: '2026-12-09' }),
+    'missing links': finding({ id: '2026-12-09-alpha', date: '2026-12-09' }).replace(/links:\n(?:  [^\n]*\n?)+/, ''),
+    'missing history': finding({ id: '2026-12-09-alpha', date: '2026-12-09' }).replace(/history:\n(?:  [^\n]*\n?)+/, ''),
+    'mismatched filename date': finding({ id: '2026-12-09-alpha', date: '2026-12-10' }),
   }
 
   for (const [label, body] of Object.entries(cases)) {
@@ -201,6 +204,10 @@ test('reports usage errors with exit code 2', async t => {
   const missing = runCli(['--root'])
   assert.equal(missing.status, 2)
   assert.match(missing.stderr, /--root requires a value/)
+
+  const optionAsValue = runCli(['--root', '--check'])
+  assert.equal(optionAsValue.status, 2)
+  assert.match(optionAsValue.stderr, /--root requires a value/)
 
   const help = runCli(['--help'])
   assert.equal(help.status, 0)

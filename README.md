@@ -45,6 +45,11 @@ Frontmatter carries:
 | `links` | Branch and Discussion links; use `none` when absent. |
 | `history` | Append-only list of date, status, and reason. |
 
+All eight fields are required, including the `links` and `history` blocks; the
+index checks their presence but does not render them. The filename date must
+equal the frontmatter `date`, and the generator rejects a mismatch as well as
+duplicate ids and duplicate fingerprints.
+
 The body uses the sections in `templates/finding.md`. `kind` and the
 reproduction command live in the body, not the frontmatter, so the index stays
 small.
