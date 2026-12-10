@@ -14,7 +14,7 @@ history:
     note: created from manual evidence during the first self-review
   - date: 2026-12-10
     status: fix-ready
-    note: same reference day re-scanned with different totals and again no baseline row; no fix attempt yet
+    note: same reference day re-scanned with different totals and again no baseline row; fix scoped and deferred as not bounded (discovery bounds, per-day counting, CLI window tests)
 ---
 
 # Long-lived sessions are attributed to their last write day
