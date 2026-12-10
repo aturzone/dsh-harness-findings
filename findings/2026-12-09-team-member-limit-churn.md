@@ -4,7 +4,7 @@ date: 2026-12-09
 status: open
 severity: P2
 component: spawn_teammate
-fingerprint: 8f4c5ff7d8988e4f99b6053d2487cdfa21e51044356e529e2196430aeef4a9f4
+fingerprint: c7c1eedf899da58e767bc699ac20a3e10a6bdba16fd82e066dbae108a4488749
 links:
   branch: none
   discussion: none
@@ -12,6 +12,9 @@ history:
   - date: 2026-12-09
     status: open
     note: created from monitor candidate
+  - date: 2026-12-10
+    status: open
+    note: full-day re-scan of 2026-12-09 confirms 3/11; unmeasured; fingerprint normalized to the monitor digest
 ---
 
 # Team member limit is hit repeatedly instead of reusing idle teammates
@@ -23,13 +26,13 @@ history:
 
 ## Evidence
 
-2026-12-09 scan, `deepseek-harness` workspace: 3 failures out of 11 `spawn_teammate` calls
-(27.3% error rate), signature `tool:spawn_teammate:TEAM_MEMBER_LIMIT`.
+2026-12-09 scan, 30 sessions: 3 failures out of 11 `spawn_teammate` calls (27.3% error rate),
+signature `tool:spawn_teammate:TEAM_MEMBER_LIMIT`. The full-day re-scan records the same 3/11.
 
 ## Impact
 
 Each failed spawn costs a turn and leaves the intended work unassigned; the Lead then re-plans.
-Not measured against a baseline (first occurrence recorded).
+Not measured against a baseline (first occurrence recorded); `unmeasured`.
 
 ## Proposed fix
 

@@ -12,6 +12,9 @@ history:
   - date: 2026-12-09
     status: fix-ready
     note: created from manual evidence during the first self-review
+  - date: 2026-12-10
+    status: fix-ready
+    note: same reference day re-scanned with different totals and again no baseline row; no fix attempt yet
 ---
 
 # Long-lived sessions are attributed to their last write day
@@ -29,17 +32,27 @@ whole session to 2026-12-09; running `monitor/cli.mjs --since 2026-12-02 --until
 --reference-day 2026-12-09` reports `sessions: 30 over 1 day(s)` and only a 2026-12-09 row, so the
 seven-day baseline is empty for every active day.
 
+The defect reproduces across scans of one reference day. A 2026-12-09 report written earlier in the
+day recorded 94 turns and 2,437 tool calls; the full-day scan recorded 79 turns and 1,955 tool calls.
+A session whose mtime moved past the window left the day, so the same calendar day produced different
+totals without any behavior change. The 2026-12-08 report also prints "No sessions on the reference
+day" while its history row is 2026-12-01 (2 sessions): the report day can be empty while the work
+exists on another write day.
+
 ## Impact
 
-A long-running session pollutes "today" with weeks of turns and tokens, hides the true per-day
-history, and makes every baseline spike/deficit a false signal. The daily review can report "no
-baseline" or a wildly inflated day without any measured change in behavior.
+The seven-day baseline is empty in every report, so no review ratio or floor gate can pass, and the
+reference day can show zero sessions while work exists. Per-day totals and every candidate count
+derived from them change when a session file is written again, so the daily report is not reproducible
+and historical comparisons are false signals.
 
 ## Proposed fix
 
-Bucket event-derived counters by each event's own timestamp (or at minimum by `turn/start` times)
-instead of the file mtime; keep mtime only for discovery pre-filtering/scan window selection.
-Add a fixture where one session has events on three days and assert three day rows.
+Bucket event-derived counters by each event's own `time` (epoch ms), and drop the mtime upper bound
+from discovery while keeping the `since` pre-filter, so a session written after the window still
+contributes its in-window events. Keep mtime only for discovery. Add a fixture where one session has
+events on three days and assert three day rows plus a stable reference-day row after the file mtime
+moves.
 
 ## Check
 

@@ -4,7 +4,7 @@ date: 2026-12-09
 status: open
 severity: P3
 component: read
-fingerprint: eaad85a82ddba02a4a70cdce1628972a0076b1a1e12e11b449188c1396195044
+fingerprint: 65ac9967228fde3efefc565f70fa3be4fa7e767648454546d11a3e27341b0de8
 links:
   branch: none
   discussion: none
@@ -12,6 +12,9 @@ history:
   - date: 2026-12-09
     status: open
     note: created from monitor candidate
+  - date: 2026-12-10
+    status: open
+    note: full-day re-scan of 2026-12-09 records 12/205; fingerprint normalized to the monitor digest
 ---
 
 # Stale paths in prompts cause avoidable read failures
@@ -23,19 +26,21 @@ history:
 
 ## Evidence
 
-2026-12-09 scan, `deepseek-harness` workspace: 4 `FS_NOT_FOUND` failures out of 142 `read` calls
-(2.8%). The failures came from prompts/notes referencing workspace files that no longer exist
-(e.g., old evidence/design paths).
+2026-12-09 scan, 30 sessions: 12 `FS_NOT_FOUND` failures out of 205 `read` calls (5.9%). The
+failures came from prompts/notes referencing workspace files that no longer exist (e.g., old
+evidence/design paths). An earlier partial scan of the same reference day recorded 4/142; the session
+set differs, so that change is not a baseline.
 
 ## Impact
 
 Each failed read costs a step; repeated in daily routines it trains the agent to retry rather than
-verify paths once. Low individual cost, measurable over a week.
+verify paths once. Low individual cost, measurable over a week. No stable baseline: the two scans of
+the same reference day covered different session sets.
 
 ## Proposed fix
 
-In prompts and notes, reference paths that are verified at run start; when a path-returning note
-is stale, delete it rather than leaving a dangling pointer. Check remains: scan signature count.
+In prompts and notes, reference paths that are verified at run start; when a path-returning note is
+stale, delete it rather than leaving a dangling pointer. Check remains: scan signature count.
 
 ## Check
 
