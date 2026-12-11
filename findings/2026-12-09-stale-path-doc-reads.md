@@ -15,6 +15,9 @@ history:
   - date: 2026-12-10
     status: open
     note: full-day re-scan of 2026-12-09 records 12/205; fingerprint normalized to the monitor digest
+  - date: 2026-12-11
+    status: open
+    note: 2026-12-10 scan records 12/208 (5.8%); 2 of the 12 failures carry 2026-11-23 event timestamps, so part of the daily count is older work re-attributed by the day-attribution defect. No new evidence beyond confirmation.
 ---
 
 # Stale paths in prompts cause avoidable read failures

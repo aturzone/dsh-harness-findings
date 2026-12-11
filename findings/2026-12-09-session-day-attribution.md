@@ -15,6 +15,9 @@ history:
   - date: 2026-12-10
     status: fix-ready
     note: same reference day re-scanned with different totals and again no baseline row; fix scoped and deferred as not bounded (discovery bounds, per-day counting, CLI window tests)
+  - date: 2026-12-11
+    status: fix-ready
+    note: 2026-12-10 scan quantifies the defect; the reference-day row's two session files hold 5,326 timed events over 17 calendar days, but only 505 events and 80 of the 848 tool calls fall on 2026-12-10, and one session spans 2026-11-23 to 2026-12-10 with its whole history attributed to the row. Baseline still absent. No fix attempted: per-event day bucketing is not one bounded component.
 ---
 
 # Long-lived sessions are attributed to their last write day

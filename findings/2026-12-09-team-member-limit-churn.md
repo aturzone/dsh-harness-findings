@@ -15,6 +15,9 @@ history:
   - date: 2026-12-10
     status: open
     note: full-day re-scan of 2026-12-09 confirms 3/11; unmeasured; fingerprint normalized to the monitor digest
+  - date: 2026-12-11
+    status: open
+    note: 2026-12-10 scan records 3/11 again; all three events carry 2026-11-28 timestamps, so this is re-attribution of the same failures, not a new occurrence. Still unmeasured.
 ---
 
 # Team member limit is hit repeatedly instead of reusing idle teammates
