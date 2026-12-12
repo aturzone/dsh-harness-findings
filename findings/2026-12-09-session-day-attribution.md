@@ -18,6 +18,9 @@ history:
   - date: 2026-12-11
     status: fix-ready
     note: 2026-12-10 scan quantifies the defect; the reference-day row's two session files hold 5,326 timed events over 17 calendar days, but only 505 events and 80 of the 848 tool calls fall on 2026-12-10, and one session spans 2026-11-23 to 2026-12-10 with its whole history attributed to the row. Baseline still absent. No fix attempted: per-event day bucketing is not one bounded component.
+  - date: 2026-12-12
+    status: fix-ready
+    note: 2026-12-11 scan repeats the pattern; the two attributed session files hold 5,257 timed events over 2026-11-23..2026-12-11, but only 394 events, 65 of the 838 tool calls, 0 of the 11 tool errors, 0 of the 26 retries and 0 of the 44 subagent spawns fall on 2026-12-11. 773 of the 838 tool calls (92.2%) belong to earlier days. Baseline still absent: only three of the eight mtime days hold sessions, while event timestamps cover all eight. No fix attempted: the fix still spans discovery, metrics, aggregate, report and fixtures, not one bounded component.
 ---
 
 # Long-lived sessions are attributed to their last write day

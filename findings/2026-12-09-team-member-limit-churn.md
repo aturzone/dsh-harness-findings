@@ -18,6 +18,9 @@ history:
   - date: 2026-12-11
     status: open
     note: 2026-12-10 scan records 3/11 again; all three events carry 2026-11-28 timestamps, so this is re-attribution of the same failures, not a new occurrence. Still unmeasured.
+  - date: 2026-12-12
+    status: open
+    note: 2026-12-11 scan records 3/11 again; all three events carry 2026-11-28 timestamps and none fall on 2026-12-11. Still unmeasured; no new occurrence.
 ---
 
 # Team member limit is hit repeatedly instead of reusing idle teammates

@@ -18,6 +18,9 @@ history:
   - date: 2026-12-11
     status: open
     note: 2026-12-10 scan records 12/208 (5.8%); 2 of the 12 failures carry 2026-11-23 event timestamps, so part of the daily count is older work re-attributed by the day-attribution defect. No new evidence beyond confirmation.
+  - date: 2026-12-12
+    status: open
+    note: 2026-12-11 scan records 12/219 (5.5%); 10 failures carry 2026-12-09 and 2 carry 2026-11-23 event timestamps, none on 2026-12-11. The failure count is unchanged from the previous two scans; still P3 and unmeasured.
 ---
 
 # Stale paths in prompts cause avoidable read failures
