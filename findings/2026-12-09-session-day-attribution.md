@@ -24,6 +24,9 @@ history:
   - date: 2026-12-13
     status: fix-ready
     note: 2026-12-12 scan records the same 32 session files; the reference-day row holds 2 sessions and 850 tool calls, but 0 of the 34 failed tool results carry a 2026-12-12 event timestamp (28 fall on 2026-12-09, 3 on 2026-11-28, 2 on 2026-11-23, 1 on 2026-12-01). The 2026-12-11 history row disappeared as the two long-lived sessions' mtime moved to 2026-12-12. Baseline still absent: only three of the eight mtime days hold sessions. No fix attempted: the fix still spans discovery, metrics, aggregate, report and fixtures.
+  - date: 2026-12-14
+    status: fix-ready
+    note: 2026-12-13 scan records 5 reference-day sessions and 935 tool calls, but only 534 of 5,928 events (9.0%), 78 of 935 tool calls (8.3%), 0 of 13 tool errors, 0 of 26 retries and 0 of 44 subagent spawns carry a 2026-12-13 event timestamp; the 13 errors fall on 2026-11-23 (2), 2026-11-28 (3), 2026-12-01 (1), 2026-12-09 (5) and 2026-12-12 (2). Baseline still absent: 4 of the 8 mtime days hold sessions while the five attributed sessions span 20 event days (2026-11-23..2026-12-13). No fix attempted: the fix still spans discovery, metrics, aggregate, report and fixtures, not one bounded component.
 ---
 
 # Long-lived sessions are attributed to their last write day
