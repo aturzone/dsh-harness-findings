@@ -27,6 +27,9 @@ history:
   - date: 2026-12-14
     status: open
     note: 2026-12-13 scan records 13/230 (5.7%) across 36 sessions; 10 failures carry 2026-12-09 event timestamps, 2 carry 2026-11-23 and 1 carries 2026-12-12, none on 2026-12-13. The extra failure versus the prior scan is the 2026-12-12 event entering the window as a long-lived session's mtime moved to 2026-12-13, not a new occurrence. Still P3 and unmeasured.
+  - date: 2026-12-15
+    status: open
+    note: 2026-12-14 scan records 13/230 (5.7%) across 37 sessions; 10 failures carry 2026-12-09 event timestamps, 2 carry 2026-11-23 and 1 carries 2026-12-12, none on 2026-12-14. Failure count unchanged from the previous two scans; still P3 and unmeasured.
 ---
 
 # Stale paths in prompts cause avoidable read failures
