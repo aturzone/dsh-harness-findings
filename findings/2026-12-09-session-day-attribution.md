@@ -30,6 +30,9 @@ history:
   - date: 2026-12-15
     status: fix-ready
     note: 2026-12-14 scan records 37 sessions across 5 mtime days and 2 reference-day sessions with 557 steps, 808 tool calls and 11 tool errors, but only 62 of 5,188 timed events (1.2%) and 2 of 808 tool calls (0.2%) carry a 2026-12-14 event timestamp; 0 of 11 tool errors, 0 of 26 retries and 0 of 44 subagent spawns fall on 2026-12-14. The 11 errors fall on 2026-11-23 (2), 2026-11-28 (3), 2026-12-01 (1) and 2026-12-09 (5). Baseline still absent: 5 of the 8 mtime days hold sessions while the 37 sessions span 21 event days (2026-11-23..2026-12-14). No fix attempted: the fix still spans discovery, metrics, aggregate, report and fixtures, not one bounded component.
+  - date: 2026-12-17
+    status: fix-ready
+    note: 2026-12-16 scan records 42 sessions across 7 mtime days and 4 reference-day sessions with 569 steps, 828 tool calls and 11 tool errors, but only 144 of 5,363 timed events (2.7%) and 17 of 828 tool calls (2.1%) carry a 2026-12-16 event timestamp; 0 of 11 tool errors, 0 of 44 subagent spawns and 10 of 36 retries fall on 2026-12-16. The 11 errors fall on 2026-11-23 (2), 2026-11-28 (3), 2026-12-01 (1) and 2026-12-09 (5). Baseline still absent: 7 of the 8 mtime days hold sessions (2026-12-11 is empty) while the 42 sessions span 23 event days (2026-11-23..2026-12-16). No fix attempted: the fix still spans discovery, metrics, aggregate, report and fixtures, not one bounded component.
 ---
 
 # Long-lived sessions are attributed to their last write day
