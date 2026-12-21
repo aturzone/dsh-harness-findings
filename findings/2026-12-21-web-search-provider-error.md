@@ -1,0 +1,47 @@
+---
+id: 2026-12-21-web-search-provider-error
+date: 2026-12-21
+status: open
+severity: P2
+component: web_search
+fingerprint: 43dd4bfee586d207fb75c5e042f8be2bdd1d564e9f72b1c51370d389d9218fff
+links:
+  branch: none
+  discussion: none
+history:
+  - date: 2026-12-21
+    status: open
+    note: created from monitor candidate; unmeasured
+---
+
+# Every web_search call fails with a provider error
+
+## Classification
+
+- Kind: tool
+- Source: monitor candidate `tool:web_search:WEB_PROVIDER_ERROR`
+
+## Evidence
+
+2026-12-20 scan, 24 sessions over the 2026-12-13..2026-12-20 window: 6 `WEB_PROVIDER_ERROR`
+failures out of 6 `web_search` calls (100%), appearing in 4 sessions on the 2026-12-19 (1) and
+2026-12-20 (5) event days. Re-running the daily monitor for the same reference day reproduces
+signature `tool:web_search:WEB_PROVIDER_ERROR` with count 6 and calls 6.
+
+## Impact
+
+Every search attempt in the window fails, costing a tool step and a retry turn for each attempt; no
+successful `web_search` call was observed. No baseline exists (the report omits it because one
+prior day has no sessions), so the cost is not measured.
+
+## Proposed fix
+
+Verify the web search provider configuration and credential for the profile, since a missing,
+revoked, or unreachable provider surfaces as `WEB_PROVIDER_ERROR`; if configuration is valid,
+surface the provider failure cause in the tool result. Removal or config change first, no new
+dependency.
+
+## Check
+
+The next daily monitor scan over its seven-day window shows `tool:web_search:WEB_PROVIDER_ERROR`
+count 0 with at least one successful `web_search` call. Result: pending.
