@@ -45,6 +45,9 @@ history:
   - date: 2026-12-23
     status: fix-ready
     note: 2026-12-22 scan records 26 sessions across 6 mtime days and 8 reference-day sessions with 75 turns, 973 steps, 1,442 tool calls, 13 tool errors, 56 retries, 1 compaction, 121/121 verification runs and 0 unverified claims, but only 1,779 of 9,158 timed events (19.4%) in those reference-day sessions carry a 2026-12-22 event timestamp; 275 of 1,442 tool calls (19.1%), 0 of 13 tool errors, 18 of 121 verification runs, 0 of 44 subagent spawns, 15 of 56 retries and 0 of 1 compactions fall on 2026-12-22. Across the scan 15,780 timed events span 29 event days (2026-11-23..2026-12-22) and 8 sessions span multiple event days. Baseline still absent: 6 of the 8 mtime days hold sessions (2026-12-18 and 2026-12-21 are empty) while the 26 sessions span 29 event days. No fix attempted: the fix still spans discovery, metrics, aggregate, report and fixtures, not one bounded component.
+  - date: 2026-12-26
+    status: fix-ready
+    note: 2026-12-25 scan records 35 sessions across 6 mtime days and 6 reference-day sessions with 79 turns, 921 steps, 1,262 tool calls, 14 tool errors, 67 retries, 1 compaction, 113/113 verification runs and 1 completion claim, but only 304 of 921 steps (33.0%), 387 of 1,262 tool calls (30.7%), 9 of 79 turns, 2 of 14 tool errors, 16 of 67 retries, 47 of 113 verification runs, 0 of 1 compactions and 0 of 44 subagent spawns carry a 2026-12-25 event timestamp; one reference-day session spans 33 event days (2026-11-23..2026-12-25). Across the scan 29,000 timed events span 33 event days and 8 sessions span multiple event days. Baseline still absent: 6 of the 8 mtime days hold sessions (2026-12-18 and 2026-12-21 are empty) while the 35 sessions span 33 event days. No fix attempted: the fix still spans discovery, metrics, aggregate, report and fixtures, not one bounded component.
 ---
 
 # Long-lived sessions are attributed to their last write day

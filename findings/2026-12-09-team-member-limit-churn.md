@@ -45,6 +45,9 @@ history:
   - date: 2026-12-23
     status: open
     note: 2026-12-22 scan records 3/11 (27.3%) in 1 of 26 sessions; all three failures carry 2026-11-28 event timestamps, none on 2026-12-22. Unchanged from the prior scan; still P2 and unmeasured.
+  - date: 2026-12-26
+    status: open
+    note: 2026-12-25 scan records 3/11 (27.3%) across 35 sessions in 1 session; all three failures carry 2026-11-28 event timestamps, none on 2026-12-25. Unchanged from the prior scan; still P2 and unmeasured.
 ---
 
 # Team member limit is hit repeatedly instead of reusing idle teammates

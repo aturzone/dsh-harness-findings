@@ -1,0 +1,52 @@
+---
+id: 2026-12-26-apply-patch-hunk-mismatch
+date: 2026-12-26
+status: open
+severity: P3
+component: apply_patch
+fingerprint: 9ce541b525aca8b9ba1b26c4fecfa51f307c9bffc6da9ac2d599bd2aa9adfd5f
+links:
+  branch: none
+  discussion: none
+history:
+  - date: 2026-12-26
+    status: open
+    note: created from monitor candidate; not promoted to P2 because the seven-day baseline is omitted; unmeasured
+---
+
+# Patch hunks mismatch current file content
+
+## Classification
+
+- Kind: agent-behavior
+- Source: monitor candidate `tool:apply_patch:FS_PATCH_MISMATCH`
+
+## Evidence
+
+2026-12-25 daily monitor scan (candidate window 2026-12-19 to 2026-12-25; 35 sessions in
+6 active day rows; 0 skipped entries, 0 parse errors): signature
+`tool:apply_patch:FS_PATCH_MISMATCH` records 5 failures out of 73
+`apply_patch` calls (6.85%) in 4 sessions. A local event-day query attributes all five to
+event days 2026-12-20 (3), 2026-12-24 (1), and 2026-12-25 (1). Re-running the daily
+monitor for reference day 2026-12-25 reproduces candidate
+`tool:apply_patch:FS_PATCH_MISMATCH` with the same fingerprint. The prior 2026-12-22 scan
+recorded 4 failures in 49 calls.
+
+## Impact
+
+Five of 73 `apply_patch` calls (6.85%) across 4 of 35 sessions are rejected before any
+change; each rejection costs the call plus a re-read or re-apply step. No seven-day
+baseline exists (the report omits it because not every prior day holds sessions), so the
+net token and turn cost is `unmeasured`.
+
+## Proposed fix
+
+Measure first: inspect the five failures' preflight hunk stage and whether the target
+changed between the agent's read and the patch. If stale context, add a
+re-read-before-patch reminder to the tool guidance; if a valid context still fails
+matching, add a focused regression to the patch preflight tests. No fix attempted.
+
+## Check
+
+Next daily scans show `tool:apply_patch:FS_PATCH_MISMATCH` count 0 while `apply_patch`
+calls remain exercised. Result: pending.

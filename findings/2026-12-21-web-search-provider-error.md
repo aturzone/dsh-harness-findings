@@ -15,6 +15,9 @@ history:
   - date: 2026-12-23
     status: open
     note: 2026-12-22 scan records 6/6 (100%) failures in 4 of 26 sessions; all six failures carry 2026-12-19 (1) and 2026-12-20 (5) event timestamps, none on 2026-12-22. Count is unchanged from the 2026-12-20 scan; still unmeasured because the baseline is omitted (2026-12-18 and 2026-12-21 have no sessions).
+  - date: 2026-12-26
+    status: open
+    note: 2026-12-25 scan records 7/7 (100%) failures in 5 of 35 sessions; the failures carry 2026-12-19 (1), 2026-12-20 (5) and 2026-12-24 (1) event timestamps, none on 2026-12-25. The count rose from 6 to 7 with a newly observed 2026-12-24 failure, after the 2026-12-22 scan window; still unmeasured because the baseline is omitted (2026-12-18 and 2026-12-21 have no sessions).
 ---
 
 # Every web_search call fails with a provider error
