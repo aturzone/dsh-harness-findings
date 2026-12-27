@@ -12,6 +12,9 @@ history:
   - date: 2026-12-26
     status: open
     note: created from monitor candidate; not promoted to P2 because the seven-day baseline is omitted; unmeasured
+  - date: 2026-12-27
+    status: open
+    note: 2026-12-26 scan records 5/98 (5.1%) failures in 4 of 141 sessions; the failures carry 2026-12-20 (3), 2026-12-24 (1) and 2026-12-25 (1) event timestamps, none on 2026-12-26. Count unchanged from the prior scan; still P3 and unmeasured.
 ---
 
 # Patch hunks mismatch current file content
