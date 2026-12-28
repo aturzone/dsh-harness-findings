@@ -21,6 +21,9 @@ history:
   - date: 2026-12-27
     status: open
     note: 2026-12-26 scan records 12/12 (100%) failures in 9 of 141 sessions; the failures carry 2026-12-19 (1), 2026-12-20 (5), 2026-12-24 (1) and 2026-12-26 (5) event timestamps. Five new failures appear on 2026-12-26 after the prior scan (7/7); still unmeasured because the baseline is omitted (2026-12-21 has no sessions).
+  - date: 2026-12-28
+    status: open
+    note: 2026-12-27 scan records 32/33 (97.0%) WEB_PROVIDER_ERROR failures in 27 of 201 sessions; the failures carry 2026-12-19 (1), 2026-12-20 (5), 2026-12-24 (1) and 2026-12-26 (25) event timestamps, none on 2026-12-27. Twenty additional failures on 2026-12-26 appear after nested code-mode dispatch counting; still unmeasured because the baseline is omitted (2026-12-21 has no sessions).
 ---
 
 # Every web_search call fails with a provider error

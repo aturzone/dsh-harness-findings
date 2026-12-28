@@ -12,6 +12,9 @@ history:
   - date: 2026-12-27
     status: fixed
     note: created from monitor candidate; classified harness (monitor ignores nested code-mode dispatch events); bounded fix in monitor metrics with focused test; 99/99 tests pass and re-scan lowers unverified claims from 53 to 17; committed locally because the configured tuning remote is unavailable
+  - date: 2026-12-28
+    status: fixed
+    note: 2026-12-27 scan still emits event:completion-claim:unverified with 26 of 90 window claims (9 of 16 reference-day claims) unverified and verification 998/999 passed; the scan includes 4,747 nested code-mode tool calls in 14,255 total tool calls. No regression evidence; residual unverified claims remain agent-level and do not reopen this monitor fix.
 ---
 
 # Nested code-mode tool dispatches are ignored, misreporting verification and unverified completions

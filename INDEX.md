@@ -2,10 +2,12 @@
 
 Generated from `findings/*.md` by `node scripts/index.mjs`. Do not edit by hand.
 
-7 findings: 5 open, 1 fix-ready, 1 fixed.
+9 findings: 7 open, 1 fix-ready, 1 fixed.
 
 | Date | ID | Severity | Status | Component | Fingerprint |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-28 | [2026-12-28-edit-sandbox-denied](findings/2026-12-28-edit-sandbox-denied.md) | P3 | open | edit | `aad7eed740895ee8b728d53f321d44adf14202f1f32abca690a33c9d750ac224` |
+| 2026-12-28 | [2026-12-28-web-fetch-redirect-blocked](findings/2026-12-28-web-fetch-redirect-blocked.md) | P3 | open | web_fetch | `80a4f1ab6bf732bc5754118f38f919912391a1d545513c85afc3d3721c77cd9f` |
 | 2026-12-27 | [2026-12-27-other-failure-bucket](findings/2026-12-27-other-failure-bucket.md) | P3 | open | other | `404ca62bcb83437a87bda042a3c99db5015a7f3b58cbf68d2176593477eb2d52` |
 | 2026-12-27 | [2026-12-27-ptc-dispatch-verification-gap](findings/2026-12-27-ptc-dispatch-verification-gap.md) | P2 | fixed | verification | `03e4639b3a76362b8f0f3c20c63febc3a8dd8b91caa7a2b6923ffc99f49c2730` |
 | 2026-12-26 | [2026-12-26-apply-patch-hunk-mismatch](findings/2026-12-26-apply-patch-hunk-mismatch.md) | P3 | open | apply_patch | `9ce541b525aca8b9ba1b26c4fecfa51f307c9bffc6da9ac2d599bd2aa9adfd5f` |

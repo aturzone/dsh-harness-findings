@@ -15,6 +15,9 @@ history:
   - date: 2026-12-27
     status: open
     note: 2026-12-26 scan records 5/98 (5.1%) failures in 4 of 141 sessions; the failures carry 2026-12-20 (3), 2026-12-24 (1) and 2026-12-25 (1) event timestamps, none on 2026-12-26. Count unchanged from the prior scan; still P3 and unmeasured.
+  - date: 2026-12-28
+    status: open
+    note: 2026-12-27 scan records 5/112 (4.5%) failures in 4 of 201 sessions; the failures carry 2026-12-20 (3), 2026-12-24 (1) and 2026-12-25 (1) event timestamps, none on 2026-12-27. Count unchanged from the prior scan; still P3 and unmeasured.
 ---
 
 # Patch hunks mismatch current file content
