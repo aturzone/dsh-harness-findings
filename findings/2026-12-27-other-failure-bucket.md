@@ -15,6 +15,9 @@ history:
   - date: 2026-12-28
     status: open
     note: 2026-12-27 scan records 47/2,911 (1.61%) failures in 35 of 201 sessions; the failures carry 2026-12-25 (1), 2026-12-26 (36) and 2026-12-27 (10) event timestamps. The 47 are 46 run_code CODE_RUN_FAILED results and 1 timeline_tasks TIMELINE_INVALID_ARGUMENT result; 7 web_fetch failures with unlisted codes (5 WEB_FETCH_CONNECTION_TIMEOUT, 1 WEB_ABORTED, 1 WEB_FETCH_CONNECTION_INTERRUPTED) fold to web_fetch:other and 1 web_search WEB_ABORTED folds to web_search:other. Still P3 and unmeasured.
+  - date: 2026-12-29
+    status: open
+    note: 2026-12-28 scan records 107/4,900 (2.18%) failures in 40 of 220 sessions; the failures carry 2026-12-25 (1), 2026-12-26 (68), 2026-12-27 (22) and 2026-12-28 (16) event timestamps. The 107 are 98 run_code CODE_RUN_FAILED results, 7 failures from an unlisted plugin tool with unlisted codes INVALID_TOOL_OUTPUT (3) and UNKNOWN_TOOL (4), and 2 timeline_tasks TIMELINE_INVALID_ARGUMENT results. Still P3 and unmeasured.
 ---
 
 # Unlisted DSH tool names and error codes fold into the opaque other:other bucket

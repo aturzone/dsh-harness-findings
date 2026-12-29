@@ -15,6 +15,9 @@ history:
   - date: 2026-12-28
     status: fixed
     note: 2026-12-27 scan still emits event:completion-claim:unverified with 26 of 90 window claims (9 of 16 reference-day claims) unverified and verification 998/999 passed; the scan includes 4,747 nested code-mode tool calls in 14,255 total tool calls. No regression evidence; residual unverified claims remain agent-level and do not reopen this monitor fix.
+  - date: 2026-12-29
+    status: fixed
+    note: 2026-12-28 scan still emits event:completion-claim:unverified with 27 of 91 window claims (2 of 7 reference-day claims) unverified and verification 1301/1302 window (493/493 reference day) passed; the scan includes 7,319 nested code-mode tool calls in 17,110 total tool calls. No regression evidence; residual unverified claims remain agent-level and do not reopen this monitor fix.
 ---
 
 # Nested code-mode tool dispatches are ignored, misreporting verification and unverified completions

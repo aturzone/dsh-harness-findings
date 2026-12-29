@@ -12,6 +12,9 @@ history:
   - date: 2026-12-28
     status: open
     note: created from monitor candidate; 12 failures across 7 sessions and two event days, mostly nested calls; not promoted to P2 because the seven-day baseline is omitted; unmeasured
+  - date: 2026-12-29
+    status: open
+    note: 2026-12-28 scan records 11/363 (3.03%) failures in 6 of 220 sessions; all 11 failures are nested code-mode dispatches and carry 2026-12-26 event timestamps; the 2026-12-20 failure left the window with its session. Still P3 and unmeasured.
 ---
 
 # web_fetch redirects are blocked in repeated calls

@@ -2,10 +2,11 @@
 
 Generated from `findings/*.md` by `node scripts/index.mjs`. Do not edit by hand.
 
-9 findings: 7 open, 1 fix-ready, 1 fixed.
+10 findings: 8 open, 1 fix-ready, 1 fixed.
 
 | Date | ID | Severity | Status | Component | Fingerprint |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | [2026-12-29-edit-not-found](findings/2026-12-29-edit-not-found.md) | P3 | open | edit | `b6434548e13f353a086925b6b9b40dea74cc6f0ea53f54817a6e3204f24c2fbe` |
 | 2026-12-28 | [2026-12-28-edit-sandbox-denied](findings/2026-12-28-edit-sandbox-denied.md) | P3 | open | edit | `aad7eed740895ee8b728d53f321d44adf14202f1f32abca690a33c9d750ac224` |
 | 2026-12-28 | [2026-12-28-web-fetch-redirect-blocked](findings/2026-12-28-web-fetch-redirect-blocked.md) | P3 | open | web_fetch | `80a4f1ab6bf732bc5754118f38f919912391a1d545513c85afc3d3721c77cd9f` |
 | 2026-12-27 | [2026-12-27-other-failure-bucket](findings/2026-12-27-other-failure-bucket.md) | P3 | open | other | `404ca62bcb83437a87bda042a3c99db5015a7f3b58cbf68d2176593477eb2d52` |
