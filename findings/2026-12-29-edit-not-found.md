@@ -12,6 +12,9 @@ history:
   - date: 2026-12-29
     status: open
     note: created from monitor candidate; 7 failures across 4 sessions and three event days; not promoted to P2 because the seven-day baseline is omitted; unmeasured
+  - date: 2026-12-31
+    status: open
+    note: 2026-12-30 scan records 7/353 (1.98%) failures in 4 of 235 sessions; the failures carry 2026-12-26 (3), 2026-12-27 (1) and 2026-12-28 (3) event timestamps, none on 2026-12-30; 3 are nested code-mode dispatches and 4 are top-level calls. Count unchanged from the prior scan; still P3 and unmeasured.
 ---
 
 # Literal edit matches miss current file content

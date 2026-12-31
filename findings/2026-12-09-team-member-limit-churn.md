@@ -57,6 +57,9 @@ history:
   - date: 2026-12-29
     status: open
     note: 2026-12-28 scan records 0 spawn_teammate calls and no TEAM_MEMBER_LIMIT failure; the 3 failures in the prior scans carried 2026-11-28 event timestamps and left the window with their session. Absence is a scan-window change, not evidence of behavior change; still P2 and unmeasured.
+  - date: 2026-12-31
+    status: open
+    note: 2026-12-30 scan records 3/11 (27.3%) TEAM_MEMBER_LIMIT failures in 1 of 235 sessions, appearing in the 2026-12-30 mtime row; an event-day query attributes all three to 2026-11-28, none to 2026-12-30, so the reappearance is the day-attribution defect plus a long-lived session's mtime move, not a new occurrence. Still P2 and unmeasured.
 ---
 
 # Team member limit is hit repeatedly instead of reusing idle teammates

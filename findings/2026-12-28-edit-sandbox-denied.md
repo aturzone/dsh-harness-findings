@@ -15,6 +15,9 @@ history:
   - date: 2026-12-29
     status: open
     note: 2026-12-28 scan records 9/318 (2.83%) failures in 8 of 220 sessions; the failures carry 2026-12-26 (2), 2026-12-27 (3) and 2026-12-28 (4) event timestamps, all nested code-mode dispatches. Still P3 and unmeasured.
+  - date: 2026-12-31
+    status: open
+    note: 2026-12-30 scan records 16/353 (4.53%) failures in 15 of 235 sessions; all 16 are nested code-mode dispatches and carry 2026-12-26 (2), 2026-12-27 (3), 2026-12-28 (4), 2026-12-29 (4) and 2026-12-30 (3) event timestamps. Still P3 and unmeasured.
 ---
 
 # Nested code-mode edit calls hit sandbox denials

@@ -57,6 +57,9 @@ history:
   - date: 2026-12-29
     status: fix-ready
     note: 2026-12-28 scan records 220 sessions across 7 mtime days and 29 reference-day sessions with 70 turns, 2,367 steps, 5,070 tool calls, 112 tool errors, 10 retries, 0 interrupts, 7 compactions, 493/493 verification runs, 7 completion claims and 2 unverified completion claims, but only 9,194 of 23,603 timed events (39.0%), 1,658 of 5,070 tool calls (32.7%), 40 of 112 tool errors, 0 of 10 retries, 275 of 493 verification runs, 2 of 7 compactions and 0 of 86 subagent spawns carry a 2026-12-28 event timestamp; 1 of 29 reference-day sessions spans multiple event days. Across the scan 82,365 timed events span 35 event days (2026-11-24..2026-12-28) and 8 sessions span multiple event days. Baseline still absent: 7 of the 8 mtime days hold sessions (2026-12-21 is empty) while the 220 sessions span 35 event days. No fix attempted: the fix still spans discovery, metrics, aggregate, report and fixtures, not one bounded component.
+  - date: 2026-12-31
+    status: fix-ready
+    note: 2026-12-30 scan records 12 reference-day sessions with 1,026,975,860 tokens, 64 retries, 574 inbox splices, 6 interrupts and 5 compactions, but an event-day query places only 16 turns, 555 steps, 784 tool calls, 6 retries, 58 inbox splices, 3 interrupts, 0 compactions and 115,505,965 tokens on 2026-12-30; the reference-day sessions' events span 2026-11-23..2026-12-30. The event:llm-retry:spike (64 vs baseline median 10, 6.4x) and event:agent-inbox-spliced:spike (574 vs 102, 5.6x) candidates are artifacts of this attribution defect, with only 6 retries and 58 inbox splices on the event day. No fix attempted: the fix still spans discovery, metrics, report and fixtures, not one bounded component.
 ---
 
 # Long-lived sessions are attributed to their last write day

@@ -21,6 +21,9 @@ history:
   - date: 2026-12-29
     status: open
     note: 2026-12-28 scan records 6/102 (5.88%) failures in 6 of 220 sessions; the failures carry 2026-12-20 (1), 2026-12-24 (1), 2026-12-25 (1), 2026-12-26 (1) and 2026-12-28 (2) event timestamps, including 2 nested code-mode dispatches. Count rose from 5 to 6 while older failures left the window; still P3 and unmeasured.
+  - date: 2026-12-31
+    status: open
+    note: 2026-12-30 scan records 6/130 (4.62%) failures in 6 of 235 sessions; the failures carry 2026-12-24 (1), 2026-12-25 (1), 2026-12-26 (1), 2026-12-28 (2) and 2026-12-30 (1) event timestamps. The 2026-12-20 failure left the window and one failure appears on 2026-12-30; still P3 and unmeasured.
 ---
 
 # Patch hunks mismatch current file content
