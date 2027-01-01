@@ -30,6 +30,9 @@ history:
   - date: 2026-12-31
     status: open
     note: 2026-12-30 scan records 32/33 (97.0%) WEB_PROVIDER_ERROR failures in 26 of 235 sessions plus 1 web_search:other WEB_ABORTED failure; the provider failures carry 2026-12-19 (1), 2026-12-24 (1), 2026-12-26 (26), 2026-12-28 (2) and 2026-12-29 (2) event timestamps, none on 2026-12-30. Still unmeasured.
+  - date: 2027-01-01
+    status: open
+    note: 2026-12-31 scan records 32/33 (97.0%) WEB_PROVIDER_ERROR failures in 26 of 240 sessions plus 1 web_search:other WEB_ABORTED failure; the provider failures carry 2026-12-19 (1), 2026-12-24 (1), 2026-12-26 (26), 2026-12-28 (2) and 2026-12-29 (2) event timestamps, none on 2026-12-31. Still unmeasured.
 ---
 
 # Every web_search call fails with a provider error

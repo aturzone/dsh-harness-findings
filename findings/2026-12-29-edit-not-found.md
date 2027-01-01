@@ -15,6 +15,9 @@ history:
   - date: 2026-12-31
     status: open
     note: 2026-12-30 scan records 7/353 (1.98%) failures in 4 of 235 sessions; the failures carry 2026-12-26 (3), 2026-12-27 (1) and 2026-12-28 (3) event timestamps, none on 2026-12-30; 3 are nested code-mode dispatches and 4 are top-level calls. Count unchanged from the prior scan; still P3 and unmeasured.
+  - date: 2027-01-01
+    status: open
+    note: 2026-12-31 scan records 7/317 (2.21%) failures in 4 of 240 sessions; the failures carry 2026-12-26 (3), 2026-12-27 (1) and 2026-12-28 (3) event timestamps, none on 2026-12-31; 3 are nested code-mode dispatches and 4 are top-level calls. Count unchanged from the prior scan; still P3 and unmeasured.
 ---
 
 # Literal edit matches miss current file content

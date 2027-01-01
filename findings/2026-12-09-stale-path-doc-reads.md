@@ -60,6 +60,9 @@ history:
   - date: 2026-12-31
     status: open
     note: 2026-12-30 scan records 6/2,410 (0.25%) failures in 5 of 235 sessions; the failures carry 2026-11-23 (2), 2026-12-26 (1), 2026-12-27 (2) and 2026-12-28 (1) event timestamps, none on 2026-12-30. Two failures appear under the 2026-12-30 mtime row from 2026-11-23 events via the day-attribution defect. Still P3 and unmeasured.
+  - date: 2027-01-01
+    status: open
+    note: 2026-12-31 scan records 6/2,383 (0.25%) failures in 5 of 240 sessions; the failures carry 2026-11-23 (2), 2026-12-26 (1), 2026-12-27 (2) and 2026-12-28 (1) event timestamps, none on 2026-12-31; 2 are nested and 4 top-level. Count unchanged from the prior scan; still P3 and unmeasured.
 ---
 
 # Stale paths in prompts cause avoidable read failures
