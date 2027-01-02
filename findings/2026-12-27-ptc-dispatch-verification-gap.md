@@ -24,6 +24,9 @@ history:
   - date: 2027-01-01
     status: fixed
     note: 2026-12-31 scan still emits event:completion-claim:unverified with 27 of 96 window completion claims (28.1%) unverified and verification 1,448/1,449 window (318/318 reference day) passed; the reference-day row records 5 completion claims and 0 unverified. No regression evidence; residual unverified claims remain agent-level and do not reopen this monitor fix.
+  - date: 2027-01-02
+    status: fixed
+    note: 2027-01-01 scan still emits event:completion-claim:unverified with 27 of 100 window completion claims (27.0%) unverified and verification 1,511/1,512 window (328/328 reference day) passed; the reference-day row records 7 completion claims and 0 unverified. No regression evidence; residual unverified claims remain agent-level and do not reopen this monitor fix.
 ---
 
 # Nested code-mode tool dispatches are ignored, misreporting verification and unverified completions

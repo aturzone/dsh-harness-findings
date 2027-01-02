@@ -21,6 +21,9 @@ history:
   - date: 2027-01-01
     status: open
     note: 2026-12-31 scan records 11/372 (2.96%) failures in 6 of 240 sessions; all 11 failures are nested code-mode dispatches and carry 2026-12-26 event timestamps only, unchanged from the prior scan. Still P3 and unmeasured.
+  - date: 2027-01-02
+    status: open
+    note: 2027-01-01 scan records 11/371 (2.96%) failures in 6 of 246 sessions; all 11 failures are nested code-mode dispatches and carry 2026-12-26 event timestamps only, unchanged from the prior scan. Still P3 and unmeasured.
 ---
 
 # web_fetch redirects are blocked in repeated calls

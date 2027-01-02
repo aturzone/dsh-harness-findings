@@ -63,6 +63,9 @@ history:
   - date: 2027-01-01
     status: open
     note: 2026-12-31 scan records 3/11 (27.3%) TEAM_MEMBER_LIMIT failures in 1 of 240 sessions; all three carry 2026-11-28 event timestamps, none on 2026-12-31, so this is the same re-attributed occurrences, not a new event. Still P2 and unmeasured.
+  - date: 2027-01-02
+    status: open
+    note: 2027-01-01 scan records 3/11 (27.3%) TEAM_MEMBER_LIMIT failures in 1 of 246 sessions; all three carry 2026-11-28 event timestamps, none on 2027-01-01, so this is the same re-attributed occurrences, not a new event. Still P2 and unmeasured.
 ---
 
 # Team member limit is hit repeatedly instead of reusing idle teammates

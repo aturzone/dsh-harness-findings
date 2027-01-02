@@ -63,6 +63,9 @@ history:
   - date: 2027-01-01
     status: open
     note: 2026-12-31 scan records 6/2,383 (0.25%) failures in 5 of 240 sessions; the failures carry 2026-11-23 (2), 2026-12-26 (1), 2026-12-27 (2) and 2026-12-28 (1) event timestamps, none on 2026-12-31; 2 are nested and 4 top-level. Count unchanged from the prior scan; still P3 and unmeasured.
+  - date: 2027-01-02
+    status: open
+    note: 2027-01-01 scan records 6/2,433 (0.25%) failures in 5 of 246 sessions; the failures carry 2026-11-23 (2), 2026-12-26 (1), 2026-12-27 (2) and 2026-12-28 (1) event timestamps, none on 2027-01-01; 2 are nested code-mode dispatches and 4 top-level. Count unchanged from the prior scan; still P3 and unmeasured.
 ---
 
 # Stale paths in prompts cause avoidable read failures

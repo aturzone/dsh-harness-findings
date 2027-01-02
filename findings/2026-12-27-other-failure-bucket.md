@@ -24,6 +24,9 @@ history:
   - date: 2027-01-01
     status: open
     note: 2026-12-31 scan records 139/5,117 (2.72%) other:other failures in 53 of 240 sessions; the failures carry 2026-12-25 (1), 2026-12-26 (68), 2026-12-27 (22), 2026-12-28 (16), 2026-12-29 (12), 2026-12-30 (10) and 2026-12-31 (10) event timestamps. The 139 are 123 run_code CODE_RUN_FAILED results, 6 timeline_tasks TIMELINE_INVALID_ARGUMENT results, 7 failures from an unlisted plugin tool (UNKNOWN_TOOL 4, INVALID_TOOL_OUTPUT 3) and 3 ABORTED_BEFORE_DISPATCH results from unlisted plugin subagent tools. The same allowlist gap emits 16 other:UNKNOWN (absent error code), 4 other:INVALID_ARGS (unlisted code), 10 mcp:other (2 unlisted MCP tools, 1 session), 7 web_fetch:other (timeout and abort codes) and 1 web_search:other (WEB_ABORTED). Still P3 and unmeasured.
+  - date: 2027-01-02
+    status: open
+    note: 2027-01-01 scan records 147/5,186 (2.83%) other:other failures in 57 of 246 sessions; the failures carry 2026-12-25 (1), 2026-12-26 (68), 2026-12-27 (22), 2026-12-28 (16), 2026-12-29 (12), 2026-12-30 (10), 2026-12-31 (10) and 2027-01-01 (8) event timestamps. The 147 are 131 run_code CODE_RUN_FAILED results, 6 timeline_tasks TIMELINE_INVALID_ARGUMENT results, 7 failures from an unlisted plugin tool (UNKNOWN_TOOL 4, INVALID_TOOL_OUTPUT 3) and 3 ABORTED_BEFORE_DISPATCH results from unlisted plugin subagent tools. The same allowlist gap emits 16 other:UNKNOWN (absent error code), 4 other:INVALID_ARGS (unlisted code), 10 mcp:other (1 session), 7 web_fetch:other (timeout and abort codes) and 1 web_search:other (WEB_ABORTED). Still P3 and unmeasured.
 ---
 
 # Unlisted DSH tool names and error codes fold into the opaque other:other bucket
